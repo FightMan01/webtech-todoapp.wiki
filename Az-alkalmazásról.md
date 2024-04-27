@@ -34,3 +34,9 @@ Az alkalmazás egy egyszerű, teendők felírására szolgáló webes felület.
 - [asyncpg](https://github.com/MagicStack/asyncpg) - **0.27.0**
 - [python-dotenv](https://github.com/theskumar/python-dotenv) - **0.20.0**
 - [Hypercorn](https://github.com/pgjones/hypercorn/) - **0.13.0**
+
+## Oldalak
+
+- [/ - Bejelentkezés](https://fightman01.github.io/webtech-todoapp/)
+- [/register - Regisztráció](https://fightman01.github.io/webtech-todoapp/register)
+- [/todos - TODO listázása, kezelése](https://fightman01.github.io/webtech-todoapp/todos)
