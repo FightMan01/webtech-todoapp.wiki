@@ -40,3 +40,7 @@ Az alkalmazás egy egyszerű, teendők felírására szolgáló webes felület.
 - [/ - Bejelentkezés](https://fightman01.github.io/webtech-todoapp/)
 - [/register - Regisztráció](https://fightman01.github.io/webtech-todoapp/register)
 - [/todos - TODO listázása, kezelése](https://fightman01.github.io/webtech-todoapp/todos)
+
+## Adatbázis struktúra
+
+![](fightman01bot.hu/webtech/SCR-20240427-qscn.png)
