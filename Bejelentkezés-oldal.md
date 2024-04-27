@@ -1,0 +1,1 @@
+A bejelentkezés oldal egyben a főoldal is. Amikor a felhasználó ellátogat az oldalra be kell jelentkezni, vagy regisztrálnia kell. Minden feljegyzés felhasználóhoz kötött. 
