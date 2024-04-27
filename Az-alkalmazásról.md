@@ -43,4 +43,4 @@ Az alkalmazás egy egyszerű, teendők felírására szolgáló webes felület.
 
 ## Adatbázis struktúra
 
-![](fightman01bot.hu/webtech/SCR-20240427-qscn.png)
+![](https://fightman01bot.hu/webtech/SCR-20240427-qscn.png)
