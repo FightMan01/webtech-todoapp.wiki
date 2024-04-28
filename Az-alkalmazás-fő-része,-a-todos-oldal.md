@@ -7,6 +7,10 @@ Alatta található egy input, amely egyben egy kereső is. Ez gépelés közben 
 Ezalatt találhatóak a "fülek", amelyek egy előre beállított szűrő alapján tudják a lista elemeit kiszűrni. Ezek az alábbiak: összes, kész, aktív, közelgő illetve címke alapján. Utóbbi esetében először egy felugró ablakban meg kell adnunk a kívánt címkéket. <br>
 A fülek alatt található meg egy panel, benne a feljegyzésekkel és az akciógombokkal.
 
+## A kijelentkezés gombról
+
+A gomb meghívja a `logout()` eljárást, amely törli a sütik közül a tokent és átirányítja a felhasználót a bejelentkezés oldalra.
+
 ## A keresőről
 
 A kereső inputon a vue `@input` attribútumával a tartalom változása esetén meghívja a `search_in_todo_table()` eljárást. A `@keydown.enter` attribútuma figyeli az enter gomb lenyomását és meghívja az `ujelem()` eljárást. 
@@ -29,3 +33,23 @@ Az eljárás 1 paramétert igényel, ami a tab id. Ez lehet `all`, `done`, `acti
 ### Az update_show_todos() eljárásról
 
 Az eljárás az aktuális azonosító függvényében elvégzi a szűrést. Az aktuálisan megjelenített feljegyzéseket az alkalmazás a `show_todos` változóból határozza meg, ezt frissíti mindig. A `cimke` azonosító esetén megjelenít egy modal-t, ahol ki lehet választani egy vagy több címkét, amely alapján a szűrést kívánjuk végezni. Ezeket a címkéket a `filter_cimkek` változó tárolja.
+
+## A feljegyzések listájáról
+
+Az egész alapja egy table, melyben 3 oszlop található. Az első oszlopban vannak a pipák, amelyek alapból fekete színűek, bejelölés után zöldre váltanak, a második oszlopban a todo rövid megnevezése, a harmadik oszlopban pedig az akciógombok.
+
+### A pipáról, setkesz() eljárás
+
+Az eljárás 2 paramétert vár: todoID és állapot. Küld egy post kérelmet a backendnek, melyben az id-t és az állapotot továbbítja. A backend elvégzi a módosításokat az adatbázisban és visszaküldi az új listát. 
+
+### A megnevezésről
+
+Amennyiben a todo készként van megjelölve a szöveg át lesz húzva.
+
+### Az akciógombokról
+
+Itt 3 gombot különböztetünk meg: megtekintés, szerkesztés, törlés.
+
+- A `megtekintés` gomb: Egy modal megjelenik, ahol láthatjuk a TODO nevét, leírását, helyszínét, dátumot, a megadott személyt és a címkéket.
+- A `szerkesztés` gomb: Megjelenik a hozzáadás modal, azonban a mezők már ki lesznek töltve a létező adatokkal. A "Mentés" gomb kap egy ID-t, amely a TODO ID-ja, így tudja a `saveTodo()` eljárás, hogy szerkesztésről, vagy hozzáadásról van-e szó. Mindkét esetben más-más végpontra küld POST kérelmet.
+- A `törlés` gomb: Meghívja a `deleteTodo()` eljárást, amely 1 paramétert vár: TODO ID. POST kérelmet küld a backendnek az ID-val, majd a backend itt is visszaküldi az új listát.
