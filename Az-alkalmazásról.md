@@ -7,7 +7,7 @@ Az alkalmazás egy egyszerű, teendők felírására szolgáló webes felület.
 - Felhasználói rendszer (regisztrálás/bejelentkezés)
 - Teendők feljegyzése
 - Címkék létrehozása és hozzáadása
-- Személyek hozzárendelése
+- Személyek megadása
 - Időpontok beállítása
 - Szűrési lehetőség
 
