@@ -53,3 +53,13 @@ Itt 3 gombot különböztetünk meg: megtekintés, szerkesztés, törlés.
 - A `megtekintés` gomb: Egy modal megjelenik, ahol láthatjuk a TODO nevét, leírását, helyszínét, dátumot, a megadott személyt és a címkéket.
 - A `szerkesztés` gomb: Megjelenik a hozzáadás modal, azonban a mezők már ki lesznek töltve a létező adatokkal. A "Mentés" gomb kap egy ID-t, amely a TODO ID-ja, így tudja a `saveTodo()` eljárás, hogy szerkesztésről, vagy hozzáadásról van-e szó. Mindkét esetben más-más végpontra küld POST kérelmet.
 - A `törlés` gomb: Meghívja a `deleteTodo()` eljárást, amely 1 paramétert vár: TODO ID. POST kérelmet küld a backendnek az ID-val, majd a backend itt is visszaküldi az új listát.
+
+## A hozzáadás/szerkesztés modalról
+
+Itt 5 mezőt találhatunk: megnevezés, címkék, helyszín, személy és dátum. A címke mezőben egy kisebb dobozban választhatunk címkét, írhatunk be újat, illetve törölhetünk meglévőket.
+
+### Címkékről
+
+Hozzáadás esetén miután entert nyomtunk meghívódik a `save_cimke()` eljárás, amely POST request segítségével létrehozza a címkét. Színt véletlenszerűen ad a backend. <br>
+A `-` gombra kattintva meghívódik a `delete_cimke()` eljárás, amely 1 paramétert vár: címke ID. Szintén POST request után a backend visszaadja a friss listát. <br>
+Egy címkére kattintva meghívódik az `add_cimke()` eljárás, ami szintén 1 paramétert vár: címke ID. Amennyiben még nincs a `cimkek` változóban az adott ID hozzáadja, ha benne van már akkor eltávolítja a tömbből.
