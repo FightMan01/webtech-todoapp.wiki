@@ -10,7 +10,7 @@ Az adatbázis kezelése az `asyncpg` könyvtárral történik. PostgreSQL-t tud 
 
 A bejelentkezés `jwt` tokennel van megvalósítva. Feloldva a rövidítés: **JSON Web Token**<br>
 A sikeres authentikáció után egy JSON adatot kódol egy megadott algoritmussal, illetve titokkal. Ezt a titkosított stringet küldi vissza a frontendnek. <br>
-A frontend minden kéréskor ezt az `Authentication` fejlécben elküldi, így lehet azonosítani a felhasználót.
+A frontend minden kéréskor ezt az `Authorization` fejlécben elküldi, így lehet azonosítani a felhasználót.
 
 ## dotenv
 
